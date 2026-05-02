@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NutriSense — пространство для честного взгляда на своё отношение к еде." />
+<title>NutriSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --sage:       #6fa35c;
+  --sage-mid:   #88b876;
+  --sage-light: #b8d9ab;
+  --sage-pale:  #d9edd1;
+  --sage-frost: #edf7e8;
+  --cream:      #f8f6f1;
+  --beige:      #efe9de;
+  --beige-mid:  #e4dcd0;
+  --text:       #2c2c2c;
+  --text-mid:   #555;
+  --text-soft:  #888;
+  --white:      #fff;
+  --rose-pale:  #f5e8e4;
+  --red:        #d44;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream); color: var(--text);
+  line-height: 1.6; font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px;
+  background: rgba(248,246,241,.96); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--beige-mid);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; z-index: 300; gap: 24px;
+}
+.nav-logo {
+  font-size: 17px; font-weight: 700; letter-spacing: -.02em;
+  color: var(--sage); cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  flex-shrink: 0;
+}
+.nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+.nav-links {
+  display: flex; gap: 4px; list-style: none; flex: 1;
+  margin-left: 32px;
+}
+.nav-links li {
+  font-size: 13px; font-weight: 500; color: var(--text-mid);
+  padding: 6px 14px; border-radius: 20px;
+  cursor: pointer; transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.nav-links li:hover { background: var(--sage-frost); color: var(--sage); }
+.nav-links li.active { background: var(--sage-pale); color: var(--sage); font-weight: 600; }
+.nav-auth { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-user {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.nav-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--sage-pale); color: var(--sage);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+/* Бургер-кнопка (мобильная) */
+.nav-burger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer;
+  padding: 6px; border-radius: 8px;
+  transition: background .15s;
+}
+.nav-burger:hover { background: var(--beige); }
+.nav-burger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-mid); border-radius: 2px;
+  transition: all .2s;
+}
+/* Мобильное меню */
+.nav-mobile {
+  display: none; position: fixed; top: 60px; left: 0; right: 0;
+  background: rgba(248,246,241,.98); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--beige-mid);
+  flex-direction: column; padding: 12px 20px 20px; z-index: 299;
+  gap: 4px;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile li {
+  list-style: none; font-size: 15px; font-weight: 500;
+  color: var(--text-mid); padding: 11px 16px;
+  border-radius: var(--r-md); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.nav-mobile li:hover, .nav-mobile li.active {
+  background: var(--sage-pale); color: var(--sage);
+}
+.nav-mobile-auth {
+  display: flex; gap: 10px; margin-top: 12px;
+  padding-top: 12px; border-top: 1px solid var(--beige-mid);
+}
+
+/* ── КНОПКИ ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 24px; border-radius: 30px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-green  { background: var(--sage); color: white; box-shadow: 0 3px 12px rgba(111,163,92,.28); }
+.btn-green:hover  { background: #5d9149; transform: translateY(-1px); box-shadow: 0 5px 18px rgba(111,163,92,.36); }
+.btn-green:active { transform: translateY(0); }
+.btn-outline { background: transparent; color: var(--sage); border: 1.5px solid var(--sage-light); }
+.btn-outline:hover { background: var(--sage-frost); border-color: var(--sage); }
+.btn-ghost  { background: transparent; color: var(--text-mid); border: 1.5px solid var(--beige-mid); }
+.btn-ghost:hover  { border-color: var(--text-mid); color: var(--text); }
+.btn-danger { background: transparent; color: #c44; border: 1.5px solid #f2c4c4; }
+.btn-danger:hover { background: #fff0f0; border-color: #c44; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.btn-lg { padding: 13px 30px; font-size: 15px; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ── ТЕГИ ── */
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px;
+}
+.tag-green  { background: var(--sage-pale); color: var(--sage); }
+.tag-yellow { background: #fef3c7; color: #92660a; }
+.tag-rose   { background: var(--rose-pale); color: #9b5050; }
+
+/* ── СТРАНИЦЫ ── */
+.page { display: none; padding-top: 60px; min-height: 100vh; animation: pgIn .35s ease both; }
+.page.active { display: block; }
+@keyframes pgIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── ПОЛЯ ВВОДА ── */
+.field-group { margin-bottom: 18px; }
+.field-label {
+  display: block; font-size: 12px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-mid); margin-bottom: 7px;
+}
+.field-input {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid var(--beige-mid); border-radius: var(--r-md);
+  background: var(--cream); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; color: var(--text); outline: none;
+  transition: border-color .2s, background .2s;
+  -webkit-appearance: none;
+}
+.field-input:focus { border-color: var(--sage-light); background: white; }
+.field-input.err { border-color: var(--red); }
+.field-err { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+.field-err.show { display: block; }
+.pw-wrap { position: relative; }
+.pw-toggle {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--text-soft);
+  font-size: 12px; font-weight: 600; padding: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ── МОДАЛКА ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(44,44,44,.38); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal {
+  background: white; border-radius: var(--r-xl);
+  padding: 36px; width: 100%; max-width: 420px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.14);
+  transform: translateY(12px); transition: transform .25s; position: relative;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-logo {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 700; color: var(--sage); margin-bottom: 20px;
+}
+.modal-logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
+.modal-title { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
+.modal-sub { font-size: 13px; color: var(--text-mid); line-height: 1.55; margin-bottom: 24px; }
+.modal-switch { text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-mid); }
+.modal-switch a { color: var(--sage); font-weight: 600; cursor: pointer; }
+.modal-switch a:hover { text-decoration: underline; }
+.modal-close {
+  position: absolute; top: 14px; right: 14px; background: none; border: none;
+  cursor: pointer; font-size: 18px; color: var(--text-soft);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.modal-close:hover { background: var(--beige); }
+.global-err {
+  background: #fff0f0; border: 1px solid #f2c4c4; border-radius: var(--r-sm);
+  padding: 10px 14px; font-size: 13px; color: #b93333;
+  margin-bottom: 18px; display: none;
+}
+.global-err.show { display: block; }
+
+/* ── HOME ── */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+  max-width: 1100px; margin: 0 auto;
+  padding: 56px 40px 40px; gap: 48px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--sage-pale); color: var(--sage);
+  font-size: 12px; font-weight: 600; letter-spacing: .06em;
+  padding: 5px 13px; border-radius: 20px; margin-bottom: 22px;
+}
+.hero-title {
+  font-size: clamp(30px, 4vw, 50px); font-weight: 700;
+  letter-spacing: -.03em; line-height: 1.1; margin-bottom: 16px;
+}
+.hero-title span { color: var(--sage); }
+.hero-sub {
+  font-size: 15px; color: var(--text-mid); line-height: 1.7;
+  margin-bottom: 32px; max-width: 430px;
+}
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.stat-num { font-size: 18px; font-weight: 700; color: var(--sage); }
+.stat-lbl { font-size: 12px; color: var(--text-soft); }
+.hero-right { display: flex; flex-direction: column; gap: 12px; }
+.hero-card {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-lg); padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 14px;
+  cursor: pointer; transition: border-color .2s, transform .2s;
+}
+.hero-card:hover { border-color: var(--sage-light); transform: translateX(4px); }
+.hc-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--sage-frost); display: flex; align-items: center;
+  justify-content: center; font-size: 19px; flex-shrink: 0;
+}
+.hc-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.hc-text p  { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+.hc-arrow { margin-left: auto; color: var(--sage-light); font-size: 18px; align-self: center; transition: color .2s; }
+.hero-card:hover .hc-arrow { color: var(--sage); }
+.feat-strip { background: white; border-top: 1px solid var(--beige-mid); padding: 34px 40px; }
+.feat-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); }
+.feat-item { padding: 0 28px; display: flex; align-items: flex-start; gap: 12px; }
+.feat-item + .feat-item { border-left: 1px solid var(--beige-mid); }
+.fi-icon { font-size: 20px; margin-top: 2px; }
+.fi-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.fi-text p  { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+/* ── ОПРОС ── */
+.survey-shell { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
+.survey-top { text-align: center; margin-bottom: 36px; }
+.survey-top h2 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 9px; }
+.survey-top p { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+.prog-meta {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text-soft); margin-bottom: 7px;
+}
+.prog-track {
+  height: 5px; background: var(--beige); border-radius: 3px;
+  overflow: hidden; margin-bottom: 36px;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage-mid), var(--sage));
+  border-radius: 3px; transition: width .4s ease;
+}
+
+/* Карточка вопроса */
+.q-card {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-xl); padding: 32px;
+  animation: pgIn .28s ease both;
+}
+.q-number {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 12px;
+}
+.q-text {
+  font-size: 18px; font-weight: 600; letter-spacing: -.01em;
+  line-height: 1.4; margin-bottom: 28px;
+}
+
+/* Варианты — единая шкала 5 кнопок */
+.scale-opts {
+  display: flex; flex-direction: column; gap: 9px;
+}
+.scale-opt {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 16px; border-radius: var(--r-md);
+  border: 1.5px solid var(--beige-mid); background: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 400; color: var(--text);
+  cursor: pointer; transition: all .15s; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px; /* touch-friendly */
+}
+.scale-opt:hover { border-color: var(--sage-light); background: var(--sage-frost); }
+.scale-opt:active { transform: scale(.99); }
+.scale-opt.sel {
+  border-color: var(--sage); background: var(--sage-frost);
+  font-weight: 600;
+}
+.s-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--beige-mid); flex-shrink: 0;
+  transition: all .15s; display: flex; align-items: center; justify-content: center;
+}
+.scale-opt:hover .s-dot { border-color: var(--sage-mid); }
+.scale-opt.sel .s-dot { border-color: var(--sage); background: var(--sage); }
+.scale-opt.sel .s-dot::after {
+  content: ''; width: 7px; height: 7px;
+  border-radius: 50%; background: white;
+}
+.s-score {
+  margin-left: auto; font-size: 11px; font-weight: 700;
+  color: var(--text-soft); flex-shrink: 0; min-width: 16px; text-align: right;
+}
+.scale-opt.sel .s-score { color: var(--sage); }
+
+.surv-footer {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 24px; gap: 12px;
+}
+.anon-line {
+  display: flex; align-items: center; gap: 6px;
+  justify-content: center; font-size: 12px;
+  color: var(--text-soft); margin-top: 18px;
+}
+
+/* ── РЕЗУЛЬТАТ ── */
+.result-shell { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; text-align: center; }
+.r-icon  { font-size: 52px; margin-bottom: 16px; line-height: 1; }
+.r-title { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 12px 0; }
+.r-body  { font-size: 15px; color: var(--text-mid); line-height: 1.8; max-width: 480px; margin: 0 auto 30px; }
+.r-score-row { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; justify-content: center; }
+.r-score-num {
+  font-size: 36px; font-weight: 700; color: var(--sage);
+  line-height: 1; flex-shrink: 0;
+}
+.r-score-label { font-size: 13px; color: var(--text-soft); text-align: left; }
+.r-bar-wrap {
+  background: var(--beige); border-radius: 8px; height: 8px;
+  overflow: hidden; max-width: 320px; margin: 0 auto 36px;
+}
+.r-bar-fill { height: 100%; border-radius: 8px; transition: width .7s ease .3s; }
+.r-recs { text-align: left; margin-bottom: 36px; }
+.r-recs-title { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+.rec-item {
+  display: flex; align-items: flex-start; gap: 13px;
+  padding: 16px; border-radius: var(--r-md);
+  background: white; border: 1px solid var(--beige-mid);
+  margin-bottom: 9px;
+}
+.rec-ico { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.rec-t h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.rec-t p  { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+.r-btns { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.save-notice {
+  background: var(--sage-frost); border: 1px solid var(--sage-pale);
+  border-radius: var(--r-md); padding: 12px 18px;
+  font-size: 13px; color: var(--sage); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.save-notice-soft {
+  background: var(--beige); border: 1px solid var(--beige-mid);
+  border-radius: var(--r-md); padding: 12px 18px;
+  font-size: 13px; color: var(--text-mid); margin-bottom: 20px;
+}
+.save-notice-soft a { color: var(--sage); font-weight: 600; cursor: pointer; }
+
+/* ── ДНЕВНИК ── */
+.diary-shell {
+  max-width: 900px; margin: 0 auto; padding: 48px 24px 80px;
+  display: grid; grid-template-columns: 1fr 290px; gap: 22px;
+}
+.diary-form {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-lg); padding: 26px; margin-bottom: 18px;
+}
+.d-meta { font-size: 12px; color: var(--text-soft); margin-bottom: 13px; }
+.d-input {
+  width: 100%; border: none; outline: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px; font-weight: 600; letter-spacing: -.01em;
+  color: var(--text); background: transparent; margin-bottom: 18px;
+}
+.d-input::placeholder { color: var(--beige-mid); }
+.emo-lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-soft); margin-bottom: 9px;
+}
+.emo-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.emo-chip {
+  padding: 7px 13px; border-radius: 20px;
+  border: 1.5px solid var(--beige-mid);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+  cursor: pointer; background: transparent; transition: all .15s; color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+.emo-chip:hover { border-color: var(--sage-mid); background: var(--sage-frost); }
+.emo-chip.on { background: var(--sage-pale); border-color: var(--sage); font-weight: 600; color: var(--sage); }
+.d-area {
+  width: 100%; border: 1.5px solid var(--beige);
+  border-radius: var(--r-sm); padding: 11px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px;
+  line-height: 1.65; color: var(--text); background: var(--cream);
+  resize: none; outline: none; transition: border-color .2s;
+  -webkit-appearance: none;
+}
+.d-area:focus { border-color: var(--sage-light); background: white; }
+.d-area::placeholder { color: var(--text-soft); }
+.d-save-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+.diary-notice {
+  background: var(--beige); border: 1px solid var(--beige-mid);
+  border-radius: var(--r-md); padding: 13px 16px;
+  font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-top: 14px;
+}
+.diary-notice a { color: var(--sage); font-weight: 600; cursor: pointer; }
+.entries-empty {
+  text-align: center; padding: 40px 20px;
+  color: var(--text-soft); font-size: 14px; line-height: 1.6;
+}
+.entries-empty-icon { font-size: 36px; margin-bottom: 12px; }
+.entries-empty a { color: var(--sage); font-weight: 600; cursor: pointer; }
+.entry-item {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-md); padding: 16px; margin-bottom: 9px;
+}
+.entry-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.entry-emo  { font-size: 12px; font-weight: 700; color: var(--sage); }
+.entry-date { font-size: 11px; color: var(--text-soft); }
+.entry-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.entry-body  { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+.side-aff {
+  background: linear-gradient(145deg, var(--sage-frost), var(--beige));
+  border-radius: var(--r-lg); padding: 22px; margin-bottom: 14px;
+}
+.aff-q { font-size: 15px; font-weight: 600; line-height: 1.4; margin-bottom: 7px; }
+.aff-q span { color: var(--sage); }
+.aff-note { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+.side-card {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-lg); padding: 20px;
+}
+
+/* ── РАЦИОНЫ ── */
+.meals-shell { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+.meals-note {
+  background: var(--sage-frost); border: 1px solid var(--sage-pale);
+  border-radius: var(--r-md); padding: 14px 18px;
+  font-size: 14px; color: var(--text-mid); line-height: 1.6; margin-bottom: 28px;
+}
+.meals-note strong { color: var(--sage); }
+.meals-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 24px; }
+.meal-c {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: transform .22s, border-color .22s;
+}
+.meal-c:hover { transform: translateY(-3px); border-color: var(--sage-light); }
+.meal-head { height: 88px; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.meal-body { padding: 18px; }
+.meal-time { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 5px; display: block; }
+.meal-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 11px; }
+.meal-list { list-style: none; }
+.meal-list li { font-size: 13px; color: var(--text-mid); line-height: 1.7; display: flex; align-items: center; gap: 8px; }
+.meal-list li::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--sage-light); flex-shrink:0; }
+.meal-foot { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--beige); font-size: 12px; color: var(--sage); }
+.meals-phil {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-lg); padding: 30px 40px; text-align: center;
+}
+.meals-phil h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 9px; }
+.meals-phil p  { font-size: 14px; color: var(--text-mid); line-height: 1.7; max-width: 480px; margin: 0 auto; }
+
+/* ── СОВЕТЫ ── */
+.tips-shell { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+.tips-grid  { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-bottom: 44px; }
+.tip-card {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-lg); padding: 22px;
+  transition: border-color .2s, transform .2s;
+}
+.tip-card:hover { border-color: var(--sage-light); transform: translateY(-2px); }
+.tip-emoji { font-size: 26px; margin-bottom: 11px; }
+.tip-title { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+.tip-body  { font-size: 13px; color: var(--text-mid); line-height: 1.65; }
+.myths-section { margin-bottom: 44px; }
+.myths-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 22px; }
+.myth-c { background: white; border: 1px solid var(--beige-mid); border-radius: var(--r-md); padding: 18px; }
+.myth-badge { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 7px; }
+.b-no  { background: #fee2e2; color: #b91c1c; }
+.b-yes { background: var(--sage-pale); color: var(--sage); }
+.myth-text { font-size: 13px; line-height: 1.6; }
+.help-box {
+  background: var(--sage-frost); border: 1px solid var(--sage-pale);
+  border-radius: var(--r-xl); padding: 34px; text-align: center;
+}
+.help-title { font-size: 19px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 9px; }
+.help-body  { font-size: 14px; color: var(--text-mid); line-height: 1.7; max-width: 440px; margin: 0 auto 18px; }
+.help-num   { font-size: 26px; font-weight: 700; color: var(--sage); letter-spacing: .04em; margin: 10px 0 5px; }
+.help-note  { font-size: 12px; color: var(--text-soft); }
+
+/* ── ПРОФИЛЬ ── */
+.profile-shell { max-width: 580px; margin: 0 auto; padding: 48px 24px 80px; }
+.profile-card {
+  background: white; border: 1px solid var(--beige-mid);
+  border-radius: var(--r-xl); padding: 32px; margin-bottom: 16px;
+}
+.profile-top { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.profile-ava {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--sage-pale); color: var(--sage);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 23px; font-weight: 700; flex-shrink: 0;
+}
+.profile-name  { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.profile-email { font-size: 13px; color: var(--text-soft); }
+.p-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 13px 0;
+  border-bottom: 1px solid var(--beige);
+}
+.p-row:last-child { border-bottom: none; padding-bottom: 0; }
+.p-lbl { font-size: 13px; color: var(--text-mid); }
+.p-val { font-size: 14px; font-weight: 600; }
+
+/* ── ЗАГОЛОВКИ РАЗДЕЛОВ ── */
+.sec-lbl   { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
+.sec-title { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px; }
+.sec-desc  { font-size: 15px; color: var(--text-mid); max-width: 480px; line-height: 1.65; }
+
+/* ════════════════════════════════
+   АДАПТИВНОСТЬ — МОБИЛЬНЫЕ
+════════════════════════════════ */
+
+/* Планшет */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 36px 24px 40px; min-height: auto; }
+  .hero-right { display: none; }
+  .feat-inner { grid-template-columns: 1fr; gap: 0; }
+  .feat-item + .feat-item { border-left: none; border-top: 1px solid var(--beige-mid); padding-top: 20px; margin-top: 20px; }
+  .meals-grid { grid-template-columns: repeat(2,1fr); }
+  .tips-grid  { grid-template-columns: 1fr; }
+  .myths-grid { grid-template-columns: 1fr; }
+  .diary-shell { grid-template-columns: 1fr; }
+}
+
+/* Мобильный */
+@media (max-width: 600px) {
+  /* Nav */
+  .nav { padding: 0 16px; gap: 12px; }
+  .nav-links { display: none; }
+  .nav-auth  { display: none; }
+  .nav-burger { display: flex; }
+
+  /* Страницы */
+  .page { padding-top: 60px; }
+
+  /* Hero */
+  .hero { padding: 28px 20px 36px; }
+  .hero-title { font-size: 28px; }
+  .hero-sub { font-size: 14px; }
+  .hero-btns .btn { width: 100%; justify-content: center; }
+  .hero-stats { gap: 18px; }
+  .feat-strip { padding: 24px 20px; }
+
+  /* Опрос */
+  .survey-shell { padding: 28px 16px 60px; }
+  .survey-top h2 { font-size: 20px; }
+  .q-card { padding: 22px 18px; }
+  .q-text { font-size: 16px; margin-bottom: 20px; }
+  .scale-opt { font-size: 13px; padding: 12px 14px; }
+  .surv-footer { flex-direction: column-reverse; gap: 10px; }
+  .surv-footer .btn { width: 100%; justify-content: center; }
+
+  /* Результат */
+  .result-shell { padding: 28px 16px 60px; }
+  .r-title { font-size: 22px; }
+  .r-body { font-size: 14px; }
+  .r-btns { flex-direction: column; }
+  .r-btns .btn { width: 100%; justify-content: center; }
+
+  /* Дневник */
+  .diary-shell { padding: 28px 16px 60px; }
+  .diary-form { padding: 20px; }
+  .d-input { font-size: 16px; }
+
+  /* Рационы */
+  .meals-shell { padding: 28px 16px 60px; }
+  .meals-grid { grid-template-columns: 1fr; }
+  .meals-phil { padding: 22px 20px; }
+
+  /* Советы */
+  .tips-shell { padding: 28px 16px 60px; }
+
+  /* Профиль */
+  .profile-shell { padding: 28px 16px 60px; }
+  .profile-card { padding: 22px; }
+
+  /* Секции — общие */
+  .sec-title { font-size: 22px; }
+
+  /* Модалка */
+  .modal { padding: 26px 20px; border-radius: var(--r-lg); }
+  .modal-title { font-size: 19px; }
+  .field-input { font-size: 16px; } /* предотвращает zoom на iOS */
+
+  /* Профиль в nav */
+  .nav-user span { display: none; }
+}
+
+@media (max-width: 360px) {
+  .hero-title { font-size: 24px; }
+  .q-text { font-size: 15px; }
+  .scale-opt { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ НАВИГАЦИЯ ══ -->
+<nav class="nav">
+  <div class="nav-logo" onclick="go('home')">
+    <div class="nav-logo-dot"></div>NutriSense
+  </div>
+  <ul class="nav-links">
+    <li class="active" id="nl-home"   onclick="go('home')">Главная</li>
+    <li               id="nl-survey" onclick="go('survey')">Опрос</li>
+    <li               id="nl-diary"  onclick="go('diary')">Дневник</li>
+    <li               id="nl-meals"  onclick="go('meals')">Рационы</li>
+    <li               id="nl-tips"   onclick="go('tips')">Советы</li>
+  </ul>
+  <div class="nav-auth" id="nav-auth"></div>
+  <button class="nav-burger" id="nav-burger" onclick="toggleMobileMenu()" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Мобильное меню -->
+<ul class="nav-mobile" id="nav-mobile">
+  <li id="nm-home"   onclick="goMobile('home')">Главная</li>
+  <li id="nm-survey" onclick="goMobile('survey')">Опрос</li>
+  <li id="nm-diary"  onclick="goMobile('diary')">Дневник</li>
+  <li id="nm-meals"  onclick="goMobile('meals')">Рационы</li>
+  <li id="nm-tips"   onclick="goMobile('tips')">Советы</li>
+  <div class="nav-mobile-auth" id="nav-mobile-auth"></div>
+</ul>
+
+<!-- ══ МОДАЛКА АВТОРИЗАЦИИ ══ -->
+<div class="modal-overlay" id="auth-overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo"><div class="modal-logo-dot"></div>NutriSense</div>
+    <div class="global-err" id="global-err"></div>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <div id="form-register">
+      <div class="modal-title">Создать аккаунт</div>
+      <div class="modal-sub">Сохраняй результаты опроса и записи дневника.</div>
+      <div class="field-group">
+        <label class="field-label" for="reg-name">Имя</label>
+        <input class="field-input" id="reg-name" type="text" placeholder="Как тебя зовут?" autocomplete="given-name" />
+        <div class="field-err" id="err-reg-name"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reg-email">Email</label>
+        <input class="field-input" id="reg-email" type="email" placeholder="example@mail.ru" autocomplete="email" />
+        <div class="field-err" id="err-reg-email"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reg-pw">Пароль</label>
+        <div class="pw-wrap">
+          <input class="field-input" id="reg-pw" type="password" placeholder="Минимум 6 символов" autocomplete="new-password" />
+          <button class="pw-toggle" onclick="togglePw('reg-pw',this)" type="button">Показать</button>
+        </div>
+        <div class="field-err" id="err-reg-pw"></div>
+      </div>
+      <button class="btn btn-green btn-lg btn-full" onclick="register()">Зарегистрироваться</button>
+      <div class="modal-switch">Уже есть аккаунт? <a onclick="switchForm('login')">Войти</a></div>
+    </div>
+
+    <!-- ВХОД -->
+    <div id="form-login" style="display:none;">
+      <div class="modal-title">Добро пожаловать</div>
+      <div class="modal-sub">Войди, чтобы продолжить с того места, где остановился(лась).</div>
+      <div class="field-group">
+        <label class="field-label" for="login-email">Email</label>
+        <input class="field-input" id="login-email" type="email" placeholder="example@mail.ru" autocomplete="email" />
+        <div class="field-err" id="err-login-email"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="login-pw">Пароль</label>
+        <div class="pw-wrap">
+          <input class="field-input" id="login-pw" type="password" placeholder="Твой пароль" autocomplete="current-password" />
+          <button class="pw-toggle" onclick="togglePw('login-pw',this)" type="button">Показать</button>
+        </div>
+        <div class="field-err" id="err-login-pw"></div>
+      </div>
+      <button class="btn btn-green btn-lg btn-full" onclick="login()">Войти</button>
+      <div class="modal-switch">Нет аккаунта? <a onclick="switchForm('register')">Зарегистрироваться</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ГЛАВНАЯ ══ -->
+<div class="page active" id="pg-home">
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Для тебя, в твоём темпе</div>
+      <h1 class="hero-title">Питание без<br><span>лишнего стресса</span></h1>
+      <p class="hero-sub">Поможем разобраться с самочувствием и едой — просто, без строгих правил и чувства вины. Анонимно и бесплатно.</p>
+      <div class="hero-btns">
+        <button class="btn btn-green btn-lg" onclick="startSurvey()">Пройти опрос →</button>
+        <button class="btn btn-ghost" style="padding:12px 22px;" onclick="go('tips')">Просто советы</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">Анонимно</div><div class="stat-lbl">Никакой регистрации</div></div>
+        <div><div class="stat-num">Бесплатно</div><div class="stat-lbl">Всё открыто</div></div>
+        <div><div class="stat-num">Без давления</div><div class="stat-lbl">В своём ритме</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card" onclick="startSurvey()"><div class="hc-icon">📋</div><div class="hc-text"><h4>Пройти опрос</h4><p>12 вопросов об отношении к еде и телу.</p></div><div class="hc-arrow">›</div></div>
+      <div class="hero-card" onclick="go('diary')"><div class="hc-icon">✏️</div><div class="hc-text"><h4>Дневник настроения</h4><p>Записывай, как себя чувствуешь. Без оценок.</p></div><div class="hc-arrow">›</div></div>
+      <div class="hero-card" onclick="go('meals')"><div class="hc-icon">🥗</div><div class="hc-text"><h4>Примеры рационов</h4><p>Как выглядит обычный день питания — без диет.</p></div><div class="hc-arrow">›</div></div>
+      <div class="hero-card" onclick="go('tips')"><div class="hc-icon">💡</div><div class="hc-text"><h4>Советы и поддержка</h4><p>Небольшие подсказки на каждый день.</p></div><div class="hc-arrow">›</div></div>
+    </div>
+  </section>
+  <div class="feat-strip">
+    <div class="feat-inner">
+      <div class="feat-item"><div class="fi-icon">🔒</div><div class="fi-text"><h4>Полная анонимность</h4><p>Никакого аккаунта. Мы не собираем личные данные.</p></div></div>
+      <div class="feat-item"><div class="fi-icon">🤝</div><div class="fi-text"><h4>Без осуждения</h4><p>Нет правильных и неправильных ответов.</p></div></div>
+      <div class="feat-item"><div class="fi-icon">⏱</div><div class="fi-text"><h4>3–4 минуты</h4><p>Опрос короткий. Результат — сразу.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ОПРОС ══ -->
+<div class="page" id="pg-survey">
+  <div class="survey-shell">
+    <div class="survey-top">
+      <div class="tag tag-green" style="margin-bottom:14px;">Самооценка</div>
+      <h2>Как ты относишься к еде и телу?</h2>
+      <p>12 вопросов. Отвечай честно — здесь нет правильных или неправильных ответов.</p>
+    </div>
+    <div class="prog-meta">
+      <span id="q-label">Вопрос 1 из 12</span>
+      <span id="q-pct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+    <div class="q-card" id="q-card">
+      <div class="q-number" id="q-num">01 / 12</div>
+      <div class="q-text"   id="q-text"></div>
+      <div class="scale-opts" id="q-opts"></div>
+    </div>
+    <div class="surv-footer">
+      <button class="btn btn-ghost" id="btn-back" onclick="survBack()" style="opacity:0;pointer-events:none;">← Назад</button>
+      <button class="btn btn-green" id="btn-next" onclick="survNext()" disabled>Далее →</button>
+    </div>
+    <div class="anon-line">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Ответы нигде не сохраняются без твоего согласия
+    </div>
+  </div>
+</div>
+
+<!-- ══ РЕЗУЛЬТАТ ══ -->
+<div class="page" id="pg-result">
+  <div class="result-shell">
+    <div class="r-icon"  id="r-icon"></div>
+    <div class="tag"     id="r-tag" style="margin-bottom:12px;"></div>
+    <h2 class="r-title"  id="r-title"></h2>
+    <p  class="r-body"   id="r-body"></p>
+    <div class="r-score-row">
+      <div class="r-score-num" id="r-score-num"></div>
+      <div class="r-score-label" id="r-score-label"></div>
+    </div>
+    <div class="r-bar-wrap"><div class="r-bar-fill" id="r-bar" style="width:0%"></div></div>
+    <div id="r-notice" style="margin-bottom:4px;"></div>
+    <div class="r-recs">
+      <div class="r-recs-title">Что может помочь</div>
+      <div id="r-recs"></div>
+    </div>
+    <div class="r-btns">
+      <button class="btn btn-green"   onclick="go('diary')">Открыть дневник</button>
+      <button class="btn btn-outline"  onclick="go('tips')">Советы</button>
+      <button class="btn btn-ghost"    onclick="startSurvey()">Пройти снова</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ДНЕВНИК ══ -->
+<div class="page" id="pg-diary">
+  <div class="diary-shell">
+    <div>
+      <div style="margin-bottom:22px;">
+        <div class="sec-lbl">Дневник</div>
+        <h2 class="sec-title">Как ты сегодня?</h2>
+      </div>
+      <div class="diary-form">
+        <div class="d-meta" id="d-meta"></div>
+        <input class="d-input" id="d-title" placeholder="Что происходит сегодня..." />
+        <div class="emo-lbl">Как ты себя чувствуешь?</div>
+        <div class="emo-row" id="emo-row"></div>
+        <textarea class="d-area" id="d-area" rows="4" placeholder="Можно написать подробнее — мысли, ощущения, что угодно. Это только для тебя."></textarea>
+        <div class="d-save-row">
+          <button class="btn btn-green" onclick="saveEntry()">Сохранить</button>
+        </div>
+        <div id="diary-notice-wrap"></div>
+      </div>
+      <div id="entries-container"></div>
+    </div>
+    <div>
+      <div class="side-aff">
+        <p class="aff-q">Замечать, что чувствуешь — <span>это уже шаг вперёд.</span></p>
+        <p class="aff-note">Дневник не о правильном питании. Это пространство для себя — без оценок.</p>
+      </div>
+      <div class="side-card">
+        <p style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;">Подсказка дня</p>
+        <p style="font-size:13px;color:var(--text-mid);line-height:1.65;">Когда ешь — попробуй просто заметить: ты голоден физически или ищешь что-то другое? Оба варианта нормальны. Просто любопытство, без осуждения 🌿</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ РАЦИОНЫ ══ -->
+<div class="page" id="pg-meals">
+  <div class="meals-shell">
+    <div style="margin-bottom:24px;">
+      <div class="sec-lbl">Рационы</div>
+      <h2 class="sec-title">Как может выглядеть обычный день</h2>
+      <p class="sec-desc">Это не диета и не план. Просто примеры сбалансированного дня — чтобы было понятно, что такое «достаточно».</p>
+    </div>
+    <div class="meals-note"><strong>Важно:</strong> Здесь нет граммов, калорий и «запрещённых» продуктов. Ориентир — разнообразие и ощущение сытости.</div>
+    <div class="meals-grid">
+      <div class="meal-c"><div class="meal-head" style="background:#fdf8ee;">🌅</div><div class="meal-body"><span class="meal-time">Утро</span><div class="meal-name">Спокойный завтрак</div><ul class="meal-list"><li>Каша, тост или яйца</li><li>Фрукт или ягоды</li><li>Йогурт или кефир</li><li>Чай, кофе или вода</li></ul><div class="meal-foot">Не хочется утром — можно позже. Слушай себя.</div></div></div>
+      <div class="meal-c"><div class="meal-head" style="background:#f0f9ee;">☀️</div><div class="meal-body"><span class="meal-time">Обед</span><div class="meal-name">Тёплый и сытный</div><ul class="meal-list"><li>Суп или горячее блюдо</li><li>Крупа, картофель или хлеб</li><li>Овощи в любом виде</li><li>Белок по желанию</li></ul><div class="meal-foot">Ешь до ощущения сытости, не переполненности.</div></div></div>
+      <div class="meal-c"><div class="meal-head" style="background:#f5f0f9;">🌙</div><div class="meal-body"><span class="meal-time">Ужин</span><div class="meal-name">Лёгкий и уютный</div><ul class="meal-list"><li>Что-то тёплое и простое</li><li>Овощи или зелень</li><li>Немного крупы или хлеба</li><li>Что-нибудь вкусное сверху</li></ul><div class="meal-foot">Есть вечером — абсолютно нормально.</div></div></div>
+    </div>
+    <div class="meals-phil"><h3>Нет «хорошей» и «плохой» еды.</h3><p>Есть еда, которая даёт энергию. Есть еда, которая доставляет удовольствие. И то, и другое — часть нормального питания. Чувство вины за еду не делает рацион здоровее.</p></div>
+  </div>
+</div>
+
+<!-- ══ СОВЕТЫ ══ -->
+<div class="page" id="pg-tips">
+  <div class="tips-shell">
+    <div style="margin-bottom:28px;">
+      <div class="sec-lbl">Советы и поддержка</div>
+      <h2 class="sec-title">Небольшие подсказки</h2>
+      <p class="sec-desc">Без давления и нотаций. Просто то, что иногда помогает.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-emoji">💤</div><h3 class="tip-title">Сон влияет на аппетит</h3><p class="tip-body">Когда не высыпаешься, тело ищет быструю энергию. Это не слабость — это физиология. Хороший сон меняет очень многое.</p></div>
+      <div class="tip-card"><div class="tip-emoji">🌊</div><h3 class="tip-title">Вода — это просто</h3><p class="tip-body">Стакан воды после пробуждения. Не потому что «нужно», а потому что тело за ночь теряет жидкость — хорошее начало дня.</p></div>
+      <div class="tip-card"><div class="tip-emoji">😤</div><h3 class="tip-title">Стресс и еда связаны</h3><p class="tip-body">Заедать стресс — нормальная реакция тела, не «слабость». Если это происходит часто, стоит поработать со стрессом, а не с едой.</p></div>
+      <div class="tip-card"><div class="tip-emoji">🔄</div><h3 class="tip-title">Один день ничего не решает</h3><p class="tip-body">Один «неудачный» день — просто один день. Он не требует «компенсации» и не отменяет всего остального.</p></div>
+      <div class="tip-card"><div class="tip-emoji">🧠</div><h3 class="tip-title">Голод — это сигнал, не враг</h3><p class="tip-body">Голод — это тело говорит, что ему нужна энергия. Отвечать на голод едой — это нормально и правильно.</p></div>
+      <div class="tip-card"><div class="tip-emoji">🫂</div><h3 class="tip-title">Говорить — это нормально</h3><p class="tip-body">Если мысли о еде или теле занимают много места — можно поговорить с психологом. Это не «слишком серьёзно», это забота о себе.</p></div>
+    </div>
+    <div class="myths-section">
+      <h3 style="font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px;">Мифы, которые мешают</h3>
+      <p style="font-size:14px;color:var(--text-mid);">Часто слышим эти фразы — разбираем их.</p>
+      <div class="myths-grid">
+        <div class="myth-c"><span class="myth-badge b-no">Миф</span><p class="myth-text">«Есть после шести вечера вредно»</p></div>
+        <div class="myth-c"><span class="myth-badge b-yes">На самом деле</span><p class="myth-text">Важно не время, а общий баланс за день. Ужин — нормальный приём пищи.</p></div>
+        <div class="myth-c"><span class="myth-badge b-no">Миф</span><p class="myth-text">«Нужно исключить сахар и жир»</p></div>
+        <div class="myth-c"><span class="myth-badge b-yes">На самом деле</span><p class="myth-text">Оба нутриента нужны организму. Проблема только в постоянном избытке, а не в присутствии.</p></div>
+        <div class="myth-c"><span class="myth-badge b-no">Миф</span><p class="myth-text">«Строгая диета — путь к здоровью»</p></div>
+        <div class="myth-c"><span class="myth-badge b-yes">На самом деле</span><p class="myth-text">Жёсткие ограничения часто ведут к срывам. Постепенные, мягкие изменения работают лучше.</p></div>
+      </div>
+    </div>
+    <div class="help-box">
+      <h3 class="help-title">Нужна живая поддержка?</h3>
+      <p class="help-body">Если сейчас тяжело и хочется поговорить с живым человеком — есть бесплатная линия. Там выслушают без осуждения.</p>
+      <div class="help-num">8-800-2000-122</div>
+      <p class="help-note">Бесплатная психологическая помощь · Россия · Круглосуточно</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ПРОФИЛЬ ══ -->
+<div class="page" id="pg-profile">
+  <div class="profile-shell">
+    <div style="margin-bottom:24px;">
+      <div class="sec-lbl">Профиль</div>
+      <h2 class="sec-title" id="profile-greeting"></h2>
+    </div>
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-ava" id="profile-ava"></div>
+        <div>
+          <div class="profile-name"  id="profile-name"></div>
+          <div class="profile-email" id="profile-email"></div>
+        </div>
+      </div>
+      <div class="p-row"><span class="p-lbl">Записей в дневнике</span><span class="p-val" id="p-entries">0</span></div>
+      <div class="p-row"><span class="p-lbl">Последний опрос</span><span class="p-val" id="p-survey-date">—</span></div>
+      <div class="p-row"><span class="p-lbl">Результат</span><span class="p-val" id="p-survey-result">—</span></div>
+    </div>
+    <button class="btn btn-danger btn-full" onclick="logout()">Выйти из аккаунта</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   ДАННЫЕ ОПРОСА
+   12 вопросов, единая шкала 0-4
+══════════════════════════════════════ */
+const QS = [
+  "Как часто вы испытываете недовольство своим телом или внешним видом?",
+  "Как часто вы ограничиваете себя в еде, чтобы контролировать вес или внешность?",
+  "Возникает ли у вас чувство вины после приёма пищи?",
+  "Как часто вы думаете о еде, калориях или своём весе в течение дня?",
+  "Бывает ли, что вы едите не из-за голода, а из-за эмоций — стресса, скуки, тревоги?",
+  "Случается ли, что вы стараетесь компенсировать приём пищи — например, пропускаете следующий?",
+  "Как часто ваше настроение зависит от того, как вы выглядите?",
+  "Испытываете ли вы тревогу или дискомфорт, если съели что-то «неправильное»?",
+  "Сравниваете ли вы своё тело с другими людьми — в жизни или в соцсетях?",
+  "Случается ли, что вы скрываете свои пищевые привычки от окружающих?",
+  "Чувствуете ли вы потерю контроля во время приёма пищи?",
+  "Задумывались ли вы о том, что ваше отношение к еде может быть проблемным?"
+];
+
+// Единая шкала ответов (значение = балл)
+const SCALE = [
+  ["Никогда", 0],
+  ["Редко", 1],
+  ["Иногда", 2],
+  ["Часто", 3],
+  ["Почти всегда", 4]
+];
+
+/* Результаты по суммарному баллу:
+   0–10  → всё в порядке
+   11–25 → есть моменты для внимания
+   26+   → стоит серьёзно позаботиться о себе
+*/
+const RESULTS = {
+  ok: {
+    icon: "🌿", tagCls: "tag-green", tagTxt: "Всё в порядке",
+    title: "Похоже, всё в порядке",
+    body: "Судя по твоим ответам, отношения с едой и телом в целом спокойные. Продолжай прислушиваться к себе — это уже очень много.",
+    barColor: "#6fa35c", label: "Хорошо",
+    recs: [
+      {i:"✅", t:"Продолжай замечать себя", d:"То, что ты вообще задаёшь себе эти вопросы — хороший знак. Продолжай быть внимательным(ой) к своим ощущениям."},
+      {i:"🌿", t:"Еда — это просто еда", d:"Без вины и без правил. Ты уже, кажется, это понимаешь."},
+      {i:"💬", t:"Поддержка всегда рядом", d:"Если что-то изменится — раздел «Советы» и дневник всегда здесь."},
+    ]
+  },
+  mid: {
+    icon: "🌤", tagCls: "tag-yellow", tagTxt: "Есть что-то важное",
+    title: "Есть моменты, которые стоит заметить",
+    body: "Некоторые твои ответы говорят о том, что еда или отношение к телу иногда вызывают напряжение. Это не значит, что что-то «не так» с тобой — просто стоит обратить на это внимание.",
+    barColor: "#e6a817", label: "Стоит внимания",
+    recs: [
+      {i:"🗣", t:"Поговори с кем-то", d:"Иногда один разговор с доверенным человеком — другом, родственником или специалистом — помогает увидеть ситуацию иначе."},
+      {i:"✏️", t:"Попробуй дневник", d:"Записывать мысли и чувства без оценок помогает лучше понимать, что происходит внутри."},
+      {i:"🧘", t:"Снижай нагрузку на себя", d:"Напряжение вокруг еды часто идёт из других мест — стресса, усталости, ощущения потери контроля. Иногда дело не в еде."},
+      {i:"📞", t:"Есть бесплатная помощь", d:"8-800-2000-122 — анонимная психологическая линия. Можно просто поговорить."},
+    ]
+  },
+  low: {
+    icon: "🫂", tagCls: "tag-rose", tagTxt: "Важно позаботиться о себе",
+    title: "Твои чувства важны",
+    body: "Ты ответил(а) честно — это непросто, и это важно. Судя по ответам, отношения с едой и телом сейчас занимают много места и приносят боль. Ты не обязан(а) справляться с этим в одиночку.",
+    barColor: "#d97c6e", label: "Требует внимания",
+    recs: [
+      {i:"🤝", t:"Поговори со специалистом", d:"Психолог или специалист по пищевому поведению — не последний шаг, а хороший первый. Это не «слишком серьёзно», это забота о себе."},
+      {i:"📞", t:"Бесплатная анонимная линия", d:"8-800-2000-122 — звони в любое время. Там выслушают без осуждения и помогут разобраться, что делать дальше."},
+      {i:"❤️", t:"Ты не одинок(а)", d:"С тем, что ты описал(а), сталкиваются многие. Это не твоя вина, и из этого есть выход."},
+      {i:"🌿", t:"Один день за раз", d:"Не нужно решать всё сразу. Просто позвони или напиши кому-то сегодня — это уже шаг."},
+    ]
+  }
+};
+
+const EMOTIONS = ["😌 Спокойно","😊 Хорошо","😔 Грустно","😰 Тревожно","😤 Раздражённо","😣 Устал(а)","🤩 Радостно","🌀 Растерянно"];
+
+/* ══════════════════════════════════════
+   ХРАНИЛИЩЕ localStorage
+   ns_users   — массив пользователей
+   ns_session — email активной сессии
+══════════════════════════════════════ */
+const LS_U = 'ns_users', LS_S = 'ns_session';
+const getUsers    = () => JSON.parse(localStorage.getItem(LS_U) || '[]');
+const saveUsers   = u  => localStorage.setItem(LS_U, JSON.stringify(u));
+const getSession  = () => localStorage.getItem(LS_S) || null;
+const setSession  = e  => localStorage.setItem(LS_S, e);
+const clearSession= () => localStorage.removeItem(LS_S);
+
+function currentUser() {
+  const e = getSession();
+  return e ? (getUsers().find(u => u.email === e) || null) : null;
+}
+function updateUser(email, patch) {
+  const users = getUsers();
+  const i = users.findIndex(u => u.email === email);
+  if (i === -1) return;
+  Object.assign(users[i], patch);
+  saveUsers(users);
+}
+function hashPw(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(31,h) + s.charCodeAt(i)) | 0;
+  return h.toString(36);
+}
+
+/* ══ НАВИГАЦИЯ ══ */
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links li').forEach(l => l.classList.remove('active'));
+  document.getElementById('pg-' + id).classList.add('active');
+  const nl = document.getElementById('nl-' + id);
+  if (nl) nl.classList.add('active');
+  if (id === 'diary')   renderDiary();
+  if (id === 'profile') renderProfile();
+  window.scrollTo(0, 0);
+}
+
+function goMobile(id) {
+  closeMobileMenu();
+  go(id);
+}
+
+/* Мобильное меню */
+function toggleMobileMenu() {
+  document.getElementById('nav-mobile').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('nav-mobile').classList.remove('open');
+}
+// Закрывать меню при клике вне него
+document.addEventListener('click', e => {
+  const menu   = document.getElementById('nav-mobile');
+  const burger = document.getElementById('nav-burger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+    closeMobileMenu();
+  }
+});
+
+/* ══ ЗОНА АВТОРИЗАЦИИ ══ */
+function renderNavAuth() {
+  const user = currentUser();
+  // Десктоп
+  const zone = document.getElementById('nav-auth');
+  // Мобильный
+  const mzone = document.getElementById('nav-mobile-auth');
+
+  if (user) {
+    const init = user.name[0].toUpperCase();
+    zone.innerHTML = `
+      <div class="nav-user" onclick="go('profile')">
+        <div class="nav-avatar">${init}</div>
+        <span>Привет, ${user.name}</span>
+      </div>
+      <button class="btn btn-ghost" style="padding:6px 14px;font-size:12px;" onclick="logout()">Выйти</button>`;
+    mzone.innerHTML = `
+      <button class="btn btn-ghost btn-full" onclick="go('profile');closeMobileMenu()">👤 Профиль</button>
+      <button class="btn btn-danger btn-full" onclick="logout()">Выйти</button>`;
+  } else {
+    zone.innerHTML = `
+      <button class="btn btn-ghost"  style="padding:7px 16px;font-size:13px;" onclick="openModal('login')">Войти</button>
+      <button class="btn btn-green"  style="padding:7px 16px;font-size:13px;" onclick="openModal('register')">Регистрация</button>`;
+    mzone.innerHTML = `
+      <button class="btn btn-ghost btn-full"  onclick="openModal('login');closeMobileMenu()">Войти</button>
+      <button class="btn btn-green btn-full"  onclick="openModal('register');closeMobileMenu()">Регистрация</button>`;
+  }
+}
+
+/* ══ МОДАЛКА ══ */
+function openModal(form) {
+  clearErrors(); switchForm(form);
+  document.getElementById('auth-overlay').classList.add('open');
+}
+function closeModal() { document.getElementById('auth-overlay').classList.remove('open'); }
+function overlayClick(e) { if (e.target === document.getElementById('auth-overlay')) closeModal(); }
+function switchForm(w) {
+  document.getElementById('form-register').style.display = w === 'register' ? '' : 'none';
+  document.getElementById('form-login').style.display    = w === 'login'    ? '' : 'none';
+  clearErrors();
+}
+function togglePw(id, btn) {
+  const el = document.getElementById(id);
+  const hide = el.type === 'password';
+  el.type = hide ? 'text' : 'password';
+  btn.textContent = hide ? 'Скрыть' : 'Показать';
+}
+function clearErrors() {
+  document.querySelectorAll('.field-err').forEach(e => { e.textContent=''; e.classList.remove('show'); });
+  document.querySelectorAll('.field-input').forEach(i => i.classList.remove('err'));
+  const ge = document.getElementById('global-err');
+  ge.textContent = ''; ge.classList.remove('show');
+}
+function fieldErr(id, msg) {
+  const errEl = document.getElementById('err-' + id);
+  const inp   = document.getElementById(id);
+  if (errEl) { errEl.textContent = msg; errEl.classList.add('show'); }
+  if (inp)    inp.classList.add('err');
+}
+function globalErr(msg) {
+  const ge = document.getElementById('global-err');
+  ge.textContent = msg; ge.classList.add('show');
+}
+
+/* ══ РЕГИСТРАЦИЯ ══ */
+function register() {
+  clearErrors();
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const pw    = document.getElementById('reg-pw').value;
+  let ok = true;
+  if (!name)                                       { fieldErr('reg-name',  'Введи имя'); ok = false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))  { fieldErr('reg-email', 'Введи корректный email'); ok = false; }
+  if (pw.length < 6)                               { fieldErr('reg-pw',    'Пароль — минимум 6 символов'); ok = false; }
+  if (!ok) return;
+  const users = getUsers();
+  if (users.find(u => u.email === email)) { globalErr('Аккаунт с таким email уже существует.'); return; }
+  users.push({ name, email, pwHash: hashPw(pw), entries: [], survey: null });
+  saveUsers(users);
+  setSession(email);
+  closeModal(); renderNavAuth(); renderDiary();
+}
+
+/* ══ ВХОД ══ */
+function login() {
+  clearErrors();
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pw    = document.getElementById('login-pw').value;
+  let ok = true;
+  if (!email) { fieldErr('login-email', 'Введи email'); ok = false; }
+  if (!pw)    { fieldErr('login-pw',    'Введи пароль'); ok = false; }
+  if (!ok) return;
+  const user = getUsers().find(u => u.email === email);
+  if (!user || user.pwHash !== hashPw(pw)) { globalErr('Неверный email или пароль.'); return; }
+  setSession(email);
+  closeModal(); renderNavAuth(); renderDiary();
+}
+
+/* ══ ВЫХОД ══ */
+function logout() { clearSession(); renderNavAuth(); go('home'); }
+
+/* ══ ОПРОС ══ */
+let step = 0, answers = [], selScore = null;
+
+function startSurvey() {
+  step = 0; answers = []; selScore = null;
+  go('survey'); renderQ();
+}
+
+function renderQ() {
+  const pct = Math.round((step / QS.length) * 100);
+  document.getElementById('q-label').textContent = `Вопрос ${step + 1} из ${QS.length}`;
+  document.getElementById('q-pct').textContent   = pct + '%';
+  document.getElementById('pfill').style.width   = pct + '%';
+  document.getElementById('q-num').textContent   = `${String(step+1).padStart(2,'0')} / ${QS.length}`;
+  document.getElementById('q-text').textContent  = QS[step];
+
+  const back = document.getElementById('btn-back');
+  back.style.opacity = step === 0 ? '0' : '1';
+  back.style.pointerEvents = step === 0 ? 'none' : 'auto';
+  document.getElementById('btn-next').disabled = true;
+  document.getElementById('btn-next').textContent = step < QS.length - 1 ? 'Далее →' : 'Посмотреть результат →';
+  selScore = null;
+
+  const opts = document.getElementById('q-opts');
+  opts.innerHTML = '';
+  SCALE.forEach(([label, score]) => {
+    const btn = document.createElement('button');
+    btn.className = 'scale-opt';
+    btn.innerHTML = `<div class="s-dot"></div>${label}`;
+    btn.onclick = () => {
+      document.querySelectorAll('.scale-opt').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      selScore = score;
+      document.getElementById('btn-next').disabled = false;
+    };
+    opts.appendChild(btn);
+  });
+}
+
+function survBack() {
+  if (step === 0) return;
+  answers.pop(); step--; renderQ();
+}
+function survNext() {
+  if (selScore === null) return;
+  answers.push(selScore);
+  if (step < QS.length - 1) { step++; renderQ(); }
+  else showResult();
+}
+
+/* ══ РЕЗУЛЬТАТ ══ */
+function showResult() {
+  const total = answers.reduce((a, b) => a + b, 0);
+  const maxScore = QS.length * 4; // 48
+  const type = total <= 10 ? 'ok' : total <= 25 ? 'mid' : 'low';
+  const r = RESULTS[type];
+
+  document.getElementById('r-icon').textContent  = r.icon;
+  const tag = document.getElementById('r-tag');
+  tag.textContent = r.tagTxt; tag.className = 'tag ' + r.tagCls;
+  document.getElementById('r-title').textContent = r.title;
+  document.getElementById('r-body').textContent  = r.body;
+  document.getElementById('r-score-num').textContent = total;
+  document.getElementById('r-score-label').innerHTML =
+    `баллов из ${maxScore}<br><span style="font-size:12px;color:var(--text-soft);">${r.label}</span>`;
+
+  const bar = document.getElementById('r-bar');
+  bar.style.background = r.barColor;
+  setTimeout(() => { bar.style.width = Math.round((total / maxScore) * 100) + '%'; }, 200);
+
+  document.getElementById('r-recs').innerHTML = r.recs.map(rec =>
+    `<div class="rec-item">
+      <div class="rec-ico">${rec.i}</div>
+      <div class="rec-t"><h4>${rec.t}</h4><p>${rec.d}</p></div>
+    </div>`).join('');
+
+  // Уведомление о сохранении
+  const notice = document.getElementById('r-notice');
+  const user = currentUser();
+  if (user) {
+    updateUser(user.email, {
+      survey: {
+        type, label: r.label, score: total,
+        date: new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'long'})
+      }
+    });
+    notice.innerHTML = `<div class="save-notice">✅ Результат сохранён в твой профиль</div>`;
+  } else {
+    notice.innerHTML = `<div class="save-notice-soft">
+      💡 <a onclick="openModal('login')">Войди</a>, чтобы сохранить результат
+    </div>`;
+  }
+
+  go('result');
+}
+
+/* ══ ДНЕВНИК ══ */
+let activeEmo = '';
+
+function renderDiary() {
+  document.getElementById('d-meta').textContent =
+    new Date().toLocaleDateString('ru-RU', {weekday:'long', day:'numeric', month:'long'});
+
+  const row = document.getElementById('emo-row');
+  row.innerHTML = '';
+  EMOTIONS.forEach(e => {
+    const btn = document.createElement('button');
+    btn.className = 'emo-chip' + (activeEmo === e ? ' on' : '');
+    btn.textContent = e;
+    btn.onclick = () => { activeEmo = activeEmo === e ? '' : e; renderDiary(); };
+    row.appendChild(btn);
+  });
+
+  const user = currentUser();
+  document.getElementById('diary-notice-wrap').innerHTML = user ? '' :
+    `<div class="diary-notice">💾 Записи сохраняются только в этой вкладке.
+      <a onclick="openModal('login')">Войди</a>, чтобы не потерять их.</div>`;
+
+  const container = document.getElementById('entries-container');
+  if (!user) {
+    container.innerHTML = `<div class="entries-empty">
+      <div class="entries-empty-icon">📖</div>
+      <p><a onclick="openModal('register')">Зарегистрируйся</a>, чтобы записи сохранялись между сессиями.</p>
+    </div>`; return;
+  }
+  const entries = user.entries || [];
+  if (!entries.length) {
+    container.innerHTML = `<div class="entries-empty">
+      <div class="entries-empty-icon">✏️</div>
+      <p>Пока записей нет. Напиши первую — это проще, чем кажется.</p>
+    </div>`; return;
+  }
+  container.innerHTML = entries.map(e => `
+    <div class="entry-item">
+      <div class="entry-head">
+        <span class="entry-emo">${e.emo||'—'}</span>
+        <span class="entry-date">${e.date}</span>
+      </div>
+      ${e.title ? `<div class="entry-title">${e.title}</div>` : ''}
+      ${e.body  ? `<div class="entry-body">${e.body}</div>`   : ''}
+    </div>`).join('');
+}
+
+function saveEntry() {
+  const title = document.getElementById('d-title').value.trim();
+  const body  = document.getElementById('d-area').value.trim();
+  if (!title && !body) return;
+  const user = currentUser();
+  const entry = {
+    emo: activeEmo || '—',
+    date: new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'long'}),
+    title, body
+  };
+  if (user) {
+    const users = getUsers();
+    const i = users.findIndex(u => u.email === user.email);
+    users[i].entries.unshift(entry);
+    saveUsers(users);
+  }
+  document.getElementById('d-title').value = '';
+  document.getElementById('d-area').value  = '';
+  activeEmo = '';
+  renderDiary();
+}
+
+/* ══ ПРОФИЛЬ ══ */
+function renderProfile() {
+  const user = currentUser();
+  if (!user) { go('home'); return; }
+  document.getElementById('profile-greeting').textContent = `Привет, ${user.name} 👋`;
+  document.getElementById('profile-ava').textContent      = user.name[0].toUpperCase();
+  document.getElementById('profile-name').textContent     = user.name;
+  document.getElementById('profile-email').textContent    = user.email;
+  document.getElementById('p-entries').textContent        = (user.entries||[]).length;
+  if (user.survey) {
+    document.getElementById('p-survey-date').textContent   = user.survey.date;
+    document.getElementById('p-survey-result').textContent = `${user.survey.label} (${user.survey.score} б.)`;
+  } else {
+    document.getElementById('p-survey-date').textContent   = 'Ещё не проходил(а)';
+    document.getElementById('p-survey-result').textContent = '—';
+  }
+}
+
+/* ══ ИНИТ ══ */
+renderNavAuth();
+</script>
+</body>
+</html>
